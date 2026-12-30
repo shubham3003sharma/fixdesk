@@ -1,0 +1,27 @@
+# Render Blueprint: creates the FixDesk web service on the free plan.
+services:
+  - type: web
+    name: fixdesk
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_DIR
+        value: ../client/dist
+      - key: TRUST_PROXY
+        value: "1"
+      # Deletes all FixDesk data and reloads the samples when they are older than this.
+      - key: DEMO_RESET_HOURS
+        value: "6"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_PASSWORD
+        generateValue: true
+      # Render asks for this when you create the Blueprint.
+      - key: MONGODB_URI
+        sync: false
